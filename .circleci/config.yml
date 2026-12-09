@@ -57,7 +57,7 @@ jobs:
           command: yarn
       - run:
           name: Build
-          command: yarn run build
+          command: yarn run compile
       - run:
           name: Setup git
           command: |
@@ -84,7 +84,7 @@ jobs:
           command: yarn
       - run:
           name: Build
-          command: yarn run build          
+          command: yarn run compile          
       - run:
           name: Setup git
           command: |

@@ -20,11 +20,11 @@
     "tsc": "tsc -p tsconfig.json",
     "build:prod:main": "rollup -c scripts/prod.js",
     "build:prod:es5": "rollup -c scripts/prod.es5.js",
-    "build": "npm-run-all --serial build:prod:* copy:flow",
+    "compile": "npm-run-all --serial build:prod:* copy:flow",
     "test": "NODE_ENV='test' tsc && avaron lib/index.test.js --renderer",
     "copy:flow": "cpy src/index.js.flow lib && cpy src/index.js.flow lib --rename index.es5.js.flow",
-    "test:ci": "npm run flow && npm run build",
-    "prepublish": "npm run build",
+    "test:ci": "npm run flow && npm run compile",
+    "prepublish": "npm run compile",
     "storybook": "start-storybook -p 6016",
     "build-storybook": "build-storybook -o docs/stories",
     "deploy": "npm run build-storybook && gh-pages -d docs"
@@ -99,7 +99,7 @@
   },
   "dependencies": {
     "re-resizable": "5.0.1",
-    "shortways-react-draggable": "github:ShortwaysSAS/shortways-react-draggable#2e1281c863c7941920f3416f61fc746fbef91404",
+    "shortways-react-draggable": "github:ShortwaysSAS/shortways-react-draggable#b926020e0b1d083ee00fc9de5a7ea3c6d529c7cc",
     "tslib": "1.10.0"
   }
 }
